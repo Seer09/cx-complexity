@@ -1,0 +1,11 @@
+build/
+out/
+*.user
+*.suo
+*.pdb
+*.ilk
+.vs/
+.vscode/
+.idea/
+CMakeUserPresets.json
+compile_commands.json

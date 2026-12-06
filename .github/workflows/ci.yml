@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  windows-msvc:
+    runs-on: windows-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build/ci -G "Visual Studio 17 2022" -A x64 -DCX_WERROR=ON
+
+      - name: Build
+        run: cmake --build build/ci --config Release --parallel
+
+      - name: Test
+        run: ctest --test-dir build/ci -C Release --output-on-failure
+
+      - name: Verify binary stdin
+        shell: pwsh
+        run: |
+          $bytes = [byte[]](0..255)
+          [IO.File]::WriteAllBytes("build/ci/allbytes.bin", $bytes)
+          $exe = (Get-ChildItem "build/ci" -Filter cx.exe -Recurse | Select-Object -First 1).FullName
+          cmd /c "`"$exe`" analyze - --domain bytes --no-profile --json < build\ci\allbytes.bin > build\ci\stdin.json"
+          if ($LASTEXITCODE -ne 0) { throw "cx stdin analysis failed" }
+          $report = Get-Content -Raw build/ci/stdin.json | ConvertFrom-Json
+          if ($report.size_bytes -ne 256) { throw "binary stdin was truncated: $($report.size_bytes)" }
+
+      - name: Install and build consumer
+        run: |
+          cmake --install build/ci --config Release --prefix build/install
+          cmake -S examples/consumer -B build/consumer -G "Visual Studio 17 2022" -A x64 -DCMAKE_PREFIX_PATH="${{ github.workspace }}/build/install"
+          cmake --build build/consumer --config Release --parallel
+          build/consumer/Release/cx_consumer.exe
+
+  linux-gcc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Configure
+        run: cmake -S . -B build/ci -DCMAKE_BUILD_TYPE=Release -DCX_WERROR=ON
+
+      - name: Build
+        run: cmake --build build/ci --parallel
+
+      - name: Test
+        run: ctest --test-dir build/ci --output-on-failure

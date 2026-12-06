@@ -1,0 +1,6 @@
+cmake_minimum_required(VERSION 3.24)
+project(cx_consumer LANGUAGES CXX)
+find_package(cx CONFIG REQUIRED)
+add_executable(cx_consumer main.cpp)
+target_link_libraries(cx_consumer PRIVATE cx::cx)
+target_compile_features(cx_consumer PRIVATE cxx_std_20)
