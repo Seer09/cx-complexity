@@ -20,11 +20,13 @@ else()
     endif()
 endif()
 
-add_library(cx STATIC
+set(CX_SOURCES
     src/core/report.cpp
     src/core/adapters.cpp
     src/models/models.cpp
 )
+
+add_library(cx STATIC ${CX_SOURCES})
 add_library(cx::cx ALIAS cx)
 target_include_directories(cx PUBLIC
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}/include>
@@ -51,6 +53,13 @@ install(TARGETS cx cx_cli
     INCLUDES DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}
 )
 install(DIRECTORY include/ DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(FILES
+    LICENSE
+    README.md
+    CITATION.cff
+    CHANGELOG.md
+    DESTINATION ${CMAKE_INSTALL_DOCDIR}
+)
 install(EXPORT cxTargets
     FILE cxTargets.cmake
     NAMESPACE cx::
@@ -72,3 +81,17 @@ install(FILES
     ${CMAKE_CURRENT_BINARY_DIR}/cxConfigVersion.cmake
     DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/cx
 )
+
+# Source tarball packaging: cpack --config CPackSourceConfig.cmake
+set(CPACK_PACKAGE_NAME cx)
+set(CPACK_PACKAGE_VENDOR "cx contributors")
+set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
+set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
+    "Model-relative complexity profiler for bytes, text, source, images, expressions, series, and graphs")
+set(CPACK_RESOURCE_FILE_LICENSE ${CMAKE_CURRENT_SOURCE_DIR}/LICENSE)
+set(CPACK_SOURCE_IGNORE_FILES
+    "/build/;/out/;/.git/;/.github/;~$;\\.user$;yacht-sailing-in-the-distance_1796412400_4ee5214b\\.svg$")
+set(CPACK_SOURCE_GENERATOR "TGZ")
+
+include(CPack)
+

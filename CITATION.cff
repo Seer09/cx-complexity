@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use cx in research, please cite this software using these metadata."
+title: "cx: model-relative complexity profiler"
+abstract: >-
+  A C++20 library and command-line tool for model-relative coding bounds,
+  entropy and parsing measures, normalized compression distance, multi-scale
+  block-entropy profiles, and adapters for text, source, images, expressions,
+  numeric series, and graphs. It does not compute universal Kolmogorov
+  complexity or a single absolute complexity score.
+type: software
+authors:
+  - name: "Seer09"
+version: "0.1.0"
+date-released: 2026-12-06
+license: MIT
+keywords:
+  - complexity
+  - Kolmogorov complexity
+  - minimum description length
+  - data compression
+  - C++
+  - research software

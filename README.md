@@ -22,9 +22,10 @@ Every coding-bound bit count in a report is an upper bound for one explicitly
 named model. Descriptive bit values, estimates, and proxies carry their own
 evidence labels. There is no absolute Kolmogorov complexity here.
 
-> **Status:** experimental research and teaching code. It is not a production
-> complexity oracle, and its proxies are not calibrated against a published
-> benchmark suite. Read [Limits and non-goals](#limits-and-non-goals) first.
+> **Status:** experimental research code. It is not a production complexity
+> oracle, and its proxies are not calibrated against a published benchmark
+> suite. Read [Limits and non-goals](#limits-and-non-goals) and
+> [docs/research.md](docs/research.md) before using results in a paper.
 
 ## Status
 
@@ -82,7 +83,7 @@ Release builds use /WX through preset msvc-release.
 ### Install and consume
 
 ~~~bat
-cmake --install build\release --prefix out\install\cx
+cmake --install build --prefix out\install\cx
 ~~~
 
 Then a consumer can use:
@@ -293,7 +294,37 @@ scripts/dev.cmd          Windows/MSVC build helper
 cmake/cxConfig.cmake.in  installed package config
 examples/consumer/        find_package(cx) consumer example
 .github/workflows/ci.yml Windows MSVC and Linux GCC CI
+LICENSE, CHANGELOG.md    license and release history
+CITATION.cff             citation metadata
+CONTRIBUTING.md          contribution requirements
+SECURITY.md              vulnerability reporting
 ~~~
+
+## Research use
+
+For the claim boundary, a reproducible workflow, and a reporting checklist for
+papers and benchmarks, see [docs/research.md](docs/research.md). In short: state
+the model class and order for every number, keep the input hash and the full
+JSON, never present a proxy as a formal measure, and never aggregate bounds from
+different model classes into one score.
+
+## Citing
+
+Citation metadata is in [CITATION.cff](CITATION.cff). For a citable archive,
+tag a release (`v0.1.0`) and archive it with a DOI service such as Zenodo, then
+add the DOI to `CITATION.cff`.
+
+## Repository layout
+
+| File | Purpose |
+| --- | --- |
+| `LICENSE` | MIT license |
+| `CONTRIBUTING.md` | Build, test, and scientific requirements for changes |
+| `SECURITY.md` | How to report parsing or resource-exhaustion issues |
+| `CHANGELOG.md` | Release history |
+| `CITATION.cff` | Citation metadata |
+| `docs/research.md` | Research use, claim boundary, reproducibility |
+| `docs/metrics.md` | Metric definitions and epistemic notes |
 
 ## Validation
 
@@ -316,3 +347,20 @@ Run:
 scripts\dev.cmd test
 build\release\cx_tests.exe
 ~~~
+
+## Contributing
+
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the build/test workflow and the
+scientific requirements for new measures. In particular, do not add an
+aggregate score or an unqualified performance claim.
+
+## Security
+
+See [SECURITY.md](SECURITY.md) for private vulnerability reporting. cx is not a
+sandbox; treat untrusted input as untrusted even though the parsers and model
+streams have explicit limits.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
+
