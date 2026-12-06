@@ -591,6 +591,22 @@ void test_adapters() {
     check_measure(python_report, "source_max_nesting", 1.0, 1e-9, "python");
 }
 
+void test_pi_fixture() {
+    // 256 decimal digits after the point. This is a fixed analysis fixture,
+    // not a randomness test or a claim about the digits of pi.
+    const std::string digits =
+        "1415926535897932384626433832795028841971693993751058209749445923"
+        "0781640628620899862803482534211706798214808651328230664709384460"
+        "9550582231725359408128481117450284102701938521105559644622948954"
+        "9303819644288109756659334461284756482337867831652712019091456485";
+    const std::vector<std::uint8_t> data = bytes_of(digits);
+    const cx::Report report = cx::analyze_bytes("pi-256", data);
+    CHECK(digits.size() == 256);
+    CHECK(report.size_bytes == digits.size());
+    CHECK(report.bounds.size() == 7);
+    check_measure(report, "byte_entropy", 3.321928, 0.05, "pi");
+}
+
 }  // namespace
 
 int main() {
@@ -600,6 +616,7 @@ int main() {
         test_models();
         test_lz76();
         test_analysis();
+        test_pi_fixture();
         test_adapters();
         test_ncd();
     } catch (const std::exception& error) {

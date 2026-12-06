@@ -86,6 +86,13 @@ Release builds use /WX through preset msvc-release.
 cmake --install build --prefix out\install\cx
 ~~~
 
+A source-only archive with the license and research metadata can be produced
+from the build tree:
+
+~~~bat
+cpack --config build/CPackSourceConfig.cmake -G TGZ
+~~~
+
 Then a consumer can use:
 
 ~~~cmake
@@ -328,14 +335,14 @@ add the DOI to `CITATION.cff`.
 
 ## Validation
 
-The test suite currently performs 8,878 checks, including:
+The test suite currently performs 8,882 checks, including:
 
 - arithmetic-coder and bit-I/O round trips;
 - all model round trips and malformed-stream rejection;
 - exhaustive LZ76 phrase-count comparison against a naive parser for every
   binary string of length 0 through 12;
 - PPM and context-mixture round trips, including their 1 MiB safety caps;
-- periodic, random, and Thue-Morse analysis checks;
+- periodic, random, Thue-Morse, and a 256-digit pi fixture analysis check;
 - NCD ordering and empty-input conventions;
 - adapter metrics for text, source, expression, PGM, BMP, numeric series,
   graphs, and domain errors;

@@ -29,9 +29,9 @@ semantic versioning with pre-1.0 API caveats.
 
 ### Validation
 
-- 8,878 deterministic checks pass in the tested MSVC and GCC builds.
+- 8,882 deterministic checks pass in the tested MSVC and GCC builds.
 - Round trips for every model; exhaustive LZ76 comparison through length 12;
-  malformed-stream and cap tests; periodic, random, and Thue-Morse samples.
+  malformed-stream and cap tests; periodic, random, Thue-Morse, and pi samples.
 
 ### Known limitations
 

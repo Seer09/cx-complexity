@@ -156,10 +156,10 @@ correctness fixtures, not a representative benchmark.
 
 ## Validation status
 
-The current suite performs 8,878 checks on the tested MSVC and GCC builds,
+The current suite performs 8,882 checks on the tested MSVC and GCC builds,
 including arithmetic-coder and model round trips, malformed-stream rejection,
 cap behavior, exhaustive LZ76 comparison through length 12, NCD conventions,
-adapter metrics, and deterministic periodic/random/Thue-Morse samples.
+adapter metrics, and deterministic periodic/random/Thue-Morse/pi samples.
 
 It does not yet include fuzzing, sanitizer runs, coverage measurement, an
 independent implementation of every codec, or a calibrated external corpus.
