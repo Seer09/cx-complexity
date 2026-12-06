@@ -86,13 +86,6 @@ Release builds use /WX through preset msvc-release.
 cmake --install build --prefix out\install\cx
 ~~~
 
-A source-only archive with the license and research metadata can be produced
-from the build tree:
-
-~~~bat
-cpack --config build/CPackSourceConfig.cmake -G TGZ
-~~~
-
 Then a consumer can use:
 
 ~~~cmake
@@ -112,6 +105,13 @@ int main() {
     const cx::Report report = cx::analyze_bytes("hello.txt", data);
     return report.bounds.empty() ? 1 : 0;
 }
+~~~
+
+A source-only archive with the license and research metadata can be produced
+from the build tree:
+
+~~~bat
+cpack --config build/CPackSourceConfig.cmake -G TGZ
 ~~~
 
 ## CLI
