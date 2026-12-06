@@ -107,13 +107,6 @@ int main() {
 }
 ~~~
 
-A source-only archive with the license and research metadata can be produced
-from the build tree:
-
-~~~bat
-cpack --config build/CPackSourceConfig.cmake -G TGZ
-~~~
-
 ## CLI
 
 ~~~
