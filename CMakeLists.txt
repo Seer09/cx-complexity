@@ -89,8 +89,10 @@ set(CPACK_PACKAGE_VERSION ${PROJECT_VERSION})
 set(CPACK_PACKAGE_DESCRIPTION_SUMMARY
     "Model-relative complexity profiler for bytes, text, source, images, expressions, series, and graphs")
 set(CPACK_RESOURCE_FILE_LICENSE ${CMAKE_CURRENT_SOURCE_DIR}/LICENSE)
+# CPack archives the working tree. Generate release archives from a clean
+# checkout so untracked local files are not included.
 set(CPACK_SOURCE_IGNORE_FILES
-    "/build/;/out/;/.git/;/.github/;~$;\\.user$;yacht-sailing-in-the-distance_1796412400_4ee5214b\\.svg$")
+    "/build/;/out/;/.git/;/.github/;~$;\\.user$")
 set(CPACK_SOURCE_GENERATOR "TGZ")
 
 include(CPack)
