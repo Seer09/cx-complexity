@@ -4,8 +4,6 @@ All notable changes to this project are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project uses
 semantic versioning with pre-1.0 API caveats.
 
-## Unreleased
-
 ## 0.1.0 - 2026-12-06
 
 ### Added
